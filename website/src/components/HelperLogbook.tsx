@@ -7,7 +7,7 @@ import VisitedStamps from "./logbooks/VisitedStamps";
 import SavedSharks from "./logbooks/SavedSharks";
 import MatchedSharks from "./logbooks/MatchedSharks";
 
-import { pageMap } from "./logbooks/LogbookContent";
+import { getPageSlug, pageMap } from "./logbooks/LogbookContent";
 import { useEscapeKey } from "../hooks/useEscapeKey";
 
 import { LogbookProps } from "../types/logbooks";
@@ -18,7 +18,7 @@ function Logbook({ setIsLogbookOpen }: LogbookProps) {
     // Figure out which page user is on & update logbook display
     const location = useLocation();
     const currentPath = location.pathname;
-    const pageSlug = currentPath.split("/").filter(Boolean).pop() ?? "home";
+    const pageSlug = getPageSlug(currentPath);
 
     const pageLabelPath = pageMap[pageSlug];
 
@@ -32,7 +32,7 @@ function Logbook({ setIsLogbookOpen }: LogbookProps) {
     const SECTION_COMPONENTS = {
         overview: <PageOverview currentPage={pageSlug} />,
         faq: <PageFAQ currentPage={pageSlug} />,
-        stamps: <VisitedStamps currentPage={pageSlug} />,
+        stamps: <VisitedStamps />,
         saved: <SavedSharks />,
         matches: <MatchedSharks />,
     };

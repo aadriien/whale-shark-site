@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import GoatCounter from "components/GoatCounter";
+import VisitTracker from "components/logbooks/VisitTracker";
 
 import Navbar from "./components/Navbar";
 import Logbook from "./components/HelperLogbook";
@@ -59,6 +60,7 @@ function App() {
             <HashRouter>
                 {/* Track per-page visits via GoatCounter */}
                 <GoatCounter code="whaleshark" />
+                <VisitTracker />
 
                 {/* Navbar outside Routes so it's always shown on pages */}
                 <Navbar

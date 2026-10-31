@@ -44,6 +44,8 @@ export type MatchGroup = {
 
 export type MatchedSharkIDs = Set<string>;
 
+export type VisitedPageSlugs = Set<string>;
+
 // What groupDisplayLabel needs to build a label. Satisfied by a real
 // MatchGroup, or by a consolidated shark's { groupName, memberIds }
 export type NamedSharkGroup = {

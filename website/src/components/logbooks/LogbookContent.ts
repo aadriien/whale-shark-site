@@ -19,6 +19,10 @@ export const pageMap: PageMap = {
     aquarium: { label: "Aquarium", path: "/creative/aquarium" },
 };
 
+export function getPageSlug(pathname: string) {
+    return pathname.split("/").filter(Boolean).pop() ?? "home";
+}
+
 export const pageContent: PageContent = {
     home: {
         overview:

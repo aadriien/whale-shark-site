@@ -1,17 +1,15 @@
 import React from "react";
-import { useEffect, useState, useMemo } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 
 import { pageMap } from "./LogbookContent";
-
-import { PageContentProps } from "../../types/logbooks";
+import { clearVisited } from "../../utils/VisitedUtils";
+import { useVisitedPages } from "../../hooks/useVisitedPages";
 
 type BlobStyle = {
     hue: number;
     borderRadius: string;
 };
-
-const STORAGE_KEY = "visitedPages";
 
 function randomRange(min: number, max: number) {
     return Math.floor(Math.random() * (max - min)) + min;
@@ -30,16 +28,8 @@ function blobBorderRadius(min: number, max: number) {
     `;
 }
 
-function VisitedStamps({ currentPage }: PageContentProps) {
-    // Initialize from localStorage or empty set
-    const [visited, setVisited] = useState<Set<string>>(() => {
-        try {
-            const stored = localStorage.getItem(STORAGE_KEY);
-            return stored ? new Set(JSON.parse(stored)) : new Set();
-        } catch {
-            return new Set();
-        }
-    });
+function VisitedStamps() {
+    const visited = useVisitedPages();
 
     // Precompute random blob styles once
     const blobStyles = useMemo<BlobStyle[]>(
@@ -50,26 +40,6 @@ function VisitedStamps({ currentPage }: PageContentProps) {
             })),
         []
     );
-
-    // Allow user to reset stamps
-    const clearVisited = () => {
-        localStorage.removeItem(STORAGE_KEY);
-        setVisited(new Set());
-    };
-
-    useEffect(() => {
-        if (!currentPage) return;
-
-        setVisited((prev) => {
-            if (prev.has(currentPage)) return prev; // no change
-            const updated = new Set(prev);
-            updated.add(currentPage);
-
-            // Save updated set to localStorage
-            localStorage.setItem(STORAGE_KEY, JSON.stringify([...updated]));
-            return updated;
-        });
-    }, [currentPage]);
 
     return (
         <div className="logbook-section visited-stamps">
