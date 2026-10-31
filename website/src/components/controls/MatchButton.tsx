@@ -3,7 +3,7 @@ import {
     buildRemoveConfirm,
     buildChooseRemoveConfirm,
     buildMergeConfirm,
-} from "../../utils/MatchConfirmUtils";
+} from "../../utils/ConfirmUtils";
 import { useMatchedGroups } from "../../hooks/useMatchedGroups";
 import { useConfirmModal } from "../../hooks/useConfirmModal";
 

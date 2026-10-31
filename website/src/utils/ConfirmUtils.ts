@@ -174,3 +174,14 @@ export function buildMergeConfirm(
         ],
     };
 }
+
+export function buildClearAllConfirm(label: string, onClear: () => void): ConfirmRequest {
+    return {
+        title: `Clear ${label}?`,
+        message: `Are you sure you want to erase all of your ${label}?\n\nThis cannot be undone.`,
+        actions: [
+            { label: "Cancel", variant: "neutral", onClick: () => {} },
+            { label: "Erase all", variant: "danger", onClick: onClear },
+        ],
+    };
+}

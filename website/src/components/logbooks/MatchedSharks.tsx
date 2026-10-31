@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 
 import { parseImageField } from "../../utils/DataUtils";
 import { clearAllGroups, sortMatchedGroups } from "../../utils/MatchUtils";
+import { buildClearAllConfirm } from "../../utils/ConfirmUtils";
 import { useMatchedGroups } from "../../hooks/useMatchedGroups";
 import { useConfirmModal } from "../../hooks/useConfirmModal";
 import SharkMediaLightbox from "../cards/SharkMediaLightbox";
@@ -29,27 +30,14 @@ function MatchedSharks() {
         galleryShark && galleryShark.image !== "Unknown" ? parseImageField(galleryShark.image) : [];
 
     // Allow user to reset saved match pairs
-    const clearMatches = () => {
-        const isConfirmed = confirm(`
-            STOP! WAIT!\n\n
-            Are you sure you want to erase all of your saved match pairs?
-            This cannot be undone.
-        `);
-
-        if (isConfirmed) {
-            const isConfirmedAgain = confirm(`Seriously, last chance!`);
-
-            if (isConfirmedAgain) {
-                clearAllGroups();
-            }
-        }
-    };
+    const clearMatches = () =>
+        requestConfirm(buildClearAllConfirm("saved match pairs", clearAllGroups));
 
     return (
         <div className="logbook-section matched-sharks">
             <div className="visited-saved-header">
                 <h3>Matched Sharks</h3>
-                <button onClick={clearMatches} className="clear-button">
+                <button onClick={clearMatches} className="btn btn-sm btn-secondary">
                     Clear All
                 </button>
             </div>

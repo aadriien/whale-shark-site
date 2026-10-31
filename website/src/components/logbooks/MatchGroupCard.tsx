@@ -1,5 +1,5 @@
 import { mediaSharks } from "../../utils/DataUtils";
-import { buildRemoveConfirm, buildMoveConfirm } from "../../utils/MatchConfirmUtils";
+import { buildRemoveConfirm, buildMoveConfirm } from "../../utils/ConfirmUtils";
 import { groupDisplayLabel } from "../../utils/MatchUtils";
 import SharkBanner from "../cards/SharkBanner";
 import MatchGroupNotes from "./MatchGroupNotes";

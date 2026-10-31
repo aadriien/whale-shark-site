@@ -1,7 +1,9 @@
 import CondensedSharkCard from "../cards/CondensedSharkCard";
 import { mediaSharks } from "../../utils/DataUtils";
 import { clearFavorites } from "../../utils/FavoritesUtils";
+import { buildClearAllConfirm } from "../../utils/ConfirmUtils";
 import { useSavedSharkIds } from "../../hooks/useSavedSharkIds";
+import { useConfirmModal } from "../../hooks/useConfirmModal";
 
 import { SavedSharkIDs, CondensedGridProps } from "../../types/sharks";
 
@@ -33,28 +35,17 @@ const CondensedGrid = ({ saved }: CondensedGridProps) => {
 function SavedSharks() {
     const saved = useSavedSharkIds();
 
+    const { requestConfirm, confirmModal } = useConfirmModal();
+
     // Allow user to reset saved whale sharks
-    const clearSaved = () => {
-        const isConfirmed = confirm(`
-            STOP! WAIT!\n\n
-            Are you sure you want to erase all of your saved whale sharks?
-            This cannot be undone.
-        `);
-
-        if (isConfirmed) {
-            const isConfirmedAgain = confirm(`Seriously, last chance!`);
-
-            if (isConfirmedAgain) {
-                clearFavorites();
-            }
-        }
-    };
+    const clearSaved = () =>
+        requestConfirm(buildClearAllConfirm("saved whale sharks", clearFavorites));
 
     return (
         <div className="logbook-section saved-sharks">
             <div className="visited-saved-header">
                 <h3>Saved Sharks</h3>
-                <button onClick={clearSaved} className="clear-button">
+                <button onClick={clearSaved} className="btn btn-sm btn-secondary">
                     Clear All
                 </button>
             </div>
@@ -62,6 +53,8 @@ function SavedSharks() {
             <div className="saved-grid">
                 {saved.size > 0 ? <CondensedGrid saved={saved} /> : <p>No whale sharks saved</p>}
             </div>
+
+            {confirmModal}
         </div>
     );
 }

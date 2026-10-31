@@ -4,7 +4,9 @@ import { Link } from "react-router-dom";
 
 import { pageMap } from "./LogbookContent";
 import { clearVisited } from "../../utils/VisitedUtils";
+import { buildClearAllConfirm } from "../../utils/ConfirmUtils";
 import { useVisitedPages } from "../../hooks/useVisitedPages";
+import { useConfirmModal } from "../../hooks/useConfirmModal";
 
 type BlobStyle = {
     hue: number;
@@ -31,6 +33,10 @@ function blobBorderRadius(min: number, max: number) {
 function VisitedStamps() {
     const visited = useVisitedPages();
 
+    const { requestConfirm, confirmModal } = useConfirmModal();
+
+    const clearStamps = () => requestConfirm(buildClearAllConfirm("visited stamps", clearVisited));
+
     // Precompute random blob styles once
     const blobStyles = useMemo<BlobStyle[]>(
         () =>
@@ -45,7 +51,7 @@ function VisitedStamps() {
         <div className="logbook-section visited-stamps">
             <div className="visited-saved-header">
                 <h3>Visited Stamps</h3>
-                <button onClick={clearVisited} className="clear-button">
+                <button onClick={clearStamps} className="btn btn-sm btn-secondary">
                     Clear All
                 </button>
             </div>
@@ -98,6 +104,8 @@ function VisitedStamps() {
                     );
                 })}
             </div>
+
+            {confirmModal}
         </div>
     );
 }

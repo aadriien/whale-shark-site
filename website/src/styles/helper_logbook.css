@@ -73,7 +73,7 @@
 
     background-color: var(--logbook-container-bg);
     border: 1px solid var(--logbook-container-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     padding: 16px;
     box-shadow: 0 8px 20px var(--logbook-container-shadow);
     z-index: var(--z-logbook);
@@ -315,33 +315,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-.clear-button {
-    all: unset;
-    display: inline-block;
-    border: 1.5px solid var(--clear-button-border);
-    border-radius: var(--radius-sm);
-    font-size: 0.9rem;
-    color: var(--clear-button-text);
-
-    padding: 4px 8px;
-    line-height: 1;
-    min-width: 30px; 
-    max-width: 100px;
-    width: auto;  
-    flex-shrink: 1; 
-
-    white-space: nowrap;
-    text-align: center;
-    user-select: none;
-    cursor: pointer;
-    transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
-}
-
-.clear-button:hover {
-    background-color: var(--clear-button-hover-bg);
-    color: var(--clear-button-hover-text);
 }
 
 .stamp-grid {
@@ -728,7 +701,7 @@
     flex: 1;
     min-height: 0;
     resize: none;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-control);
     border: 1px solid var(--border-tertiary);
     background: var(--bg-secondary);
     color: var(--text-primary);
