@@ -1,18 +1,11 @@
-import { useEffect } from "react";
+import { useEscapeKey } from "../../hooks/useEscapeKey";
 
 import { ConfirmModalProps } from "../../types/controls";
 
 // Generic pop-up for confirming a decision with 1+ possible actions
 // e.g. a plain confirm / cancel, a choice of several outcomes, etc
 const ConfirmModal = ({ title, message, actions, onClose }: ConfirmModalProps) => {
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === "Escape") onClose();
-        };
-
-        window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [onClose]);
+    useEscapeKey(onClose);
 
     return (
         <div className="confirm-modal-overlay" onClick={onClose}>

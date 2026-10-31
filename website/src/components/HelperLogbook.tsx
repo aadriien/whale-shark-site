@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 import PageOverview from "./logbooks/PageOverview";
@@ -8,6 +8,7 @@ import SavedSharks from "./logbooks/SavedSharks";
 import MatchedSharks from "./logbooks/MatchedSharks";
 
 import { pageMap } from "./logbooks/LogbookContent";
+import { useEscapeKey } from "../hooks/useEscapeKey";
 
 import { LogbookProps } from "../types/logbooks";
 
@@ -20,6 +21,13 @@ function Logbook({ setIsLogbookOpen }: LogbookProps) {
     const pageSlug = currentPath.split("/").filter(Boolean).pop() ?? "home";
 
     const pageLabelPath = pageMap[pageSlug];
+
+    const openedPath = useRef(currentPath);
+    useEffect(() => {
+        if (currentPath !== openedPath.current) setIsLogbookOpen(false);
+    }, [currentPath, setIsLogbookOpen]);
+
+    useEscapeKey(() => setIsLogbookOpen(false));
 
     const SECTION_COMPONENTS = {
         overview: <PageOverview currentPage={pageSlug} />,

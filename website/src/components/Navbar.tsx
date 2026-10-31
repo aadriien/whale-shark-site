@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 import LightDarkToggle from "./controls/LightDarkMode";
+import { useEscapeKey } from "../hooks/useEscapeKey";
 
 import { NavbarProps } from "../types/pages";
 
@@ -23,18 +24,15 @@ function Navbar({ isLogbookOpen, setIsLogbookOpen, theme, setTheme }: NavbarProp
         const handlePointerDown = (e: PointerEvent) => {
             if (!navRef.current?.contains(e.target as Node)) setIsMenuOpen(false);
         };
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === "Escape") setIsMenuOpen(false);
-        };
 
         document.addEventListener("pointerdown", handlePointerDown);
-        document.addEventListener("keydown", handleKeyDown);
 
         return () => {
             document.removeEventListener("pointerdown", handlePointerDown);
-            document.removeEventListener("keydown", handleKeyDown);
         };
     }, [isMenuOpen]);
+
+    useEscapeKey(() => setIsMenuOpen(false), isMenuOpen);
 
     const handleLogbookClick = () => {
         setIsLogbookOpen((prev) => !prev);
