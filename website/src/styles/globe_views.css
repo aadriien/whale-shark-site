@@ -349,7 +349,7 @@
 
     /* To avoid image shift, reserve space or overlay absolutely */
     position: relative;
-    z-index: 10;
+    z-index: var(--z-floating);
 }
 
 .carousel-button:hover {

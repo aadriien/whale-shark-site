@@ -123,7 +123,7 @@
     position: absolute;
     left: 10px;
     bottom: 10px;
-    z-index: 2;
+    z-index: var(--z-lifted);
     max-width: calc(100% - 20px);
     padding: 6px 10px;
     font-size: 0.7rem;
@@ -674,7 +674,7 @@
     .lightbox-match-topbar {
         position: sticky;
         top: 0;
-        z-index: 2;
+        z-index: var(--z-lifted);
         gap: 0.5rem;
         padding: 0.5rem 0;
         background: var(--bg-primary);

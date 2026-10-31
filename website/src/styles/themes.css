@@ -69,6 +69,16 @@
     --duration-base: 0.3s;
     --duration-slow: 0.6s;
 
+    /* Z-Index Scale (same across both themes) */
+    --z-below: -1;
+    --z-raised: 1;
+    --z-lifted: 2;
+    --z-floating: 10;
+    --z-logbook: 100;
+    --z-overlay: 200;
+    --z-nav: 300;
+    --z-modal: 400;
+
     /* Status Colors */
     --success: #4CAF50;
     --info: #2196F3;

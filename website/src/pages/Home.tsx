@@ -26,7 +26,7 @@ function Home() {
                     style={{
                         position: "relative",
                         textAlign: "center",
-                        zIndex: 5,
+                        zIndex: "var(--z-lifted)",
                     }}
                 >
                     <h1

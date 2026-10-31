@@ -76,7 +76,7 @@ body::before {
     width: 100vw;
     height: 100vh;
     background-color: var(--bg-primary);
-    z-index: -9999;
+    z-index: var(--z-below);
     pointer-events: none;
 }
 
@@ -132,7 +132,7 @@ nav {
     position: fixed;
     top: 0;
     width: 100%;
-    z-index: 2000; /* above page content, below logbook & modals */
+    z-index: var(--z-nav); /* above page content & lightboxes, below confirm modals */
     overflow-x: auto; /* allow horizontal scroll on small screens */
     white-space: nowrap; /* prevent links from wrapping */
 }

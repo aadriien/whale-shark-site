@@ -19,7 +19,7 @@
     position: absolute;
     top: 15px !important;
     left: 15px !important;
-    z-index: 100;
+    z-index: var(--z-floating);
     background: var(--animation-container-bg);
     padding: 15px;
     border-radius: var(--radius-md);

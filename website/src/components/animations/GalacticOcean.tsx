@@ -553,7 +553,7 @@ function GalacticOcean({ isMobile }: GalacticOceanProps) {
                 left: 0,
                 width: "100vw",
                 height: "100vh",
-                zIndex: 1,
+                zIndex: "var(--z-raised)",
                 backgroundColor: "#000010",
             }}
         >
@@ -583,7 +583,7 @@ function GalacticOcean({ isMobile }: GalacticOceanProps) {
                             margin: 0,
                             padding: 0,
                             letterSpacing: "0.2em",
-                            zIndex: 1000,
+                            zIndex: "var(--z-lifted)",
                             background: "transparent",
 
                             // Bright white on hover, faint coral otherwise
@@ -649,7 +649,7 @@ function GalacticOcean({ isMobile }: GalacticOceanProps) {
                             margin: 0,
                             padding: 0,
                             letterSpacing: "0.2em",
-                            zIndex: 1000,
+                            zIndex: "var(--z-lifted)",
                             background: "transparent",
 
                             // Bright white on hover, faint green otherwise
