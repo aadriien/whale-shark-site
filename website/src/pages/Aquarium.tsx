@@ -21,6 +21,10 @@ const BLOOM = { strength: 0.3, radius: 0.5, threshold: 0.7 };
 // so the body stays readable at depth. pointScale enlarges dots over home page size
 const SHARK_VISIBILITY = { gain: 0.8, fogMix: 0.5, pointScale: 1.25 };
 
+// pathWidthFit: share of path width in view (below 1 pulls camera closer on narrow screens)
+// swimDepth: how far behind the path the shark can swim, as a share of path depth
+const FRAMING = { pathWidthFit: 0.6, swimDepth: 0.5 };
+
 const MAX_PIXEL_RATIO = 1.5;
 
 // Per second rate at which shark's borrowed plankton color drains away (0.12 ~ 15-20s to fade)
@@ -122,7 +126,7 @@ function AquariumTest() {
         // Swim space reaches deeper than preset path, so shark can recede into the
         // water & return, giving real size change + parallax
         const swimBounds = pathBounds.clone();
-        swimBounds.min.z -= pathSize.z;
+        swimBounds.min.z -= pathSize.z * FRAMING.swimDepth;
 
         const snow = createMarineSnow(
             scene,
@@ -157,7 +161,7 @@ function AquariumTest() {
             // Distance needed to fit path's height & width, whichever is more limiting
             const distance = Math.max(
                 pathSize.y / 2 / Math.tan(halfVFov),
-                pathSize.x / 2 / Math.tan(halfHFov)
+                (pathSize.x * FRAMING.pathWidthFit) / 2 / Math.tan(halfHFov)
             );
 
             // Measure from nearest face of path so closest swim points stay in frame
