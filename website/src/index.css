@@ -137,6 +137,16 @@ nav {
     white-space: nowrap; /* prevent links from wrapping */
 }
 
+/* Fixed, non-scrolling scene that starts below the navbar */
+.fullscreen-scene {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
 /* Link styling */
 nav a {
     margin: 0 15px;

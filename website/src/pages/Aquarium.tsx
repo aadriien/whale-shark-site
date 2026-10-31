@@ -28,8 +28,8 @@ const SHARK_TINT_FADE = 0.12;
 
 function Aquarium() {
     return (
-        <div className="aquarium-wrapper">
-            <div style={{ width: "100vw", height: "100vh" }}>
+        <div className="aquarium-wrapper fullscreen-scene">
+            <div style={{ width: "100%", height: "100%" }}>
                 <AquariumTest />
             </div>
         </div>
