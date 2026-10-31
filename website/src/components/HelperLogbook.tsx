@@ -41,7 +41,7 @@ function Logbook({ setIsLogbookOpen }: LogbookProps) {
                         </h2>
                         <button
                             onClick={() => setIsLogbookOpen(false)}
-                            className="logbook-close-button"
+                            className="close-button"
                             aria-label="Close Logbook"
                             type="button"
                         >
